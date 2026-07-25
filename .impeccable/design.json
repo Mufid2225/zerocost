@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-24T22:00:00Z",
+  "title": "Design System: ZeroCost AI Providers",
+  "extensions": {
+    "colorMeta": {
+      "surface": { "role": "neutral", "displayName": "Midnight Surface", "canonical": "#0f172a", "tonalRamp": ["#060e20", "#0a0f1e", "#131b2e", "#1a2538", "#212d42", "#28354a", "#1e293b", "#334155"] },
+      "on-surface": { "role": "neutral", "displayName": "Star Text", "canonical": "#e2e8f0", "tonalRamp": ["#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc", "#ffffff"] },
+      "primary": { "role": "primary", "displayName": "Phosphor Blue", "canonical": "#60a5fa", "tonalRamp": ["#1e40af", "#2563eb", "#3b82f6", "#60a5fa", "#93bbfd", "#bfdbfe", "#dbeafe", "#eff6ff"] },
+      "primary-container": { "role": "primary", "displayName": "Signal Blue", "canonical": "#2563eb", "tonalRamp": ["#1e3a5f", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe"] },
+      "outline": { "role": "neutral", "displayName": "Faint Outline", "canonical": "#475569", "tonalRamp": ["#1e293b", "#334155", "#475569", "#64748b"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines only. One per page." },
+      "h1": { "displayName": "Heading 1", "purpose": "Page titles." },
+      "h3": { "displayName": "Heading 3", "purpose": "Card titles, subsection heads." },
+      "body": { "displayName": "Body", "purpose": "Primary reading text. Max 75ch." },
+      "label-sm": { "displayName": "Label Small", "purpose": "Tag pills, badges, metadata. Always uppercase." },
+      "code": { "displayName": "Code", "purpose": "Code snippets only. Monospace axis." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2)", "purpose": "Minimal ambient shadow for card definition." },
+      { "name": "card-hover", "value": "0 4px 12px rgba(0,0,0,0.4), 0 0 20px rgba(59,130,246,0.1)", "purpose": "Elevated hover state with blue glow hint." },
+      { "name": "search-glow", "value": "0 0 20px rgba(59,130,246,0.15)", "purpose": "Search bar focus halo." },
+      { "name": "hero-ambient", "value": "0 0 120px rgba(59,130,246,0.1)", "purpose": "Atmospheric light field behind hero headline." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for state transitions." },
+      { "name": "ease-press", "value": "0.15s", "purpose": "Fast press feedback on buttons." },
+      { "name": "card-hover-duration", "value": "0.3s", "purpose": "Card lift and glow transition." },
+      { "name": "toast-duration", "value": "3000ms", "purpose": "Auto-dismiss timer for toasts." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call-to-action button with solid blue fill.",
+      "html": "<button class=\"ds-btn-primary\">Explore Providers</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: #2563eb; color: #0f172a; border: none; border-radius: 12px; font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 700; line-height: 20px; transition: all 0.15s; cursor: pointer; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:active { transform: scale(0.95); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Subdued outline button for secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">View Details</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: #1a2538; color: #e2e8f0; border: 1px solid #334155; border-radius: 12px; font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 20px; transition: all 0.15s; cursor: pointer; } .ds-btn-secondary:hover { background: #212d42; } .ds-btn-secondary:active { transform: scale(0.95); }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "Primary content container with frosted glass effect.",
+      "html": "<div class=\"ds-card-glass\"><div class=\"ds-card-header\"><div class=\"ds-card-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\" stroke=\"#60a5fa\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div><h3 class=\"ds-card-title\">Provider Name</h3><p class=\"ds-card-desc\">Description of the provider and what they offer.</p><div class=\"ds-card-tags\"><span class=\"ds-pill\">LLM</span><span class=\"ds-pill\">API</span></div><button class=\"ds-btn-secondary\" style=\"margin-top:24px;width:100%\">View Details</button></div>",
+      "css": ".ds-card-glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid #334155; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .ds-card-glass:hover { border-color: #60a5fa; transform: translateY(-4px); box-shadow: 0 4px 12px rgba(0,0,0,0.4), 0 0 20px rgba(59,130,246,0.1); } .ds-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; } .ds-card-icon { width: 48px; height: 48px; border-radius: 8px; background: rgba(96,165,250,0.1); display: flex; align-items: center; justify-content: center; } .ds-card-title { font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -0.01em; color: #e2e8f0; margin: 0 0 8px 0; transition: color 0.3s; } .ds-card-glass:hover .ds-card-title { color: #60a5fa; } .ds-card-desc { font-family: 'Geist', system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; color: #94a3b8; margin: 0 0 24px 0; flex-grow: 1; } .ds-card-tags { display: flex; flex-wrap: wrap; gap: 8px; } .ds-pill { background: rgba(96,165,250,0.1); color: #60a5fa; padding: 4px 12px; border-radius: 9999px; font-family: 'Geist', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Search Bar",
+      "kind": "input",
+      "refersTo": "search-bar",
+      "description": "Hero search with glow-on-focus for provider discovery.",
+      "html": "<div class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><input class=\"ds-search-input\" type=\"text\" placeholder=\"Search providers, models, or capabilities...\" /><kbd class=\"ds-search-kbd\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M18 3a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6a3 3 0 013-3h12z\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M12 8v8M8 12h8\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg> K</kbd></div>",
+      "css": ".ds-search-wrap { width: 100%; max-width: 672px; background: #131b2e; border: 1px solid rgba(51,65,85,0.3); border-radius: 9999px; display: flex; align-items: center; padding: 16px 24px; transition: all 0.3s; } .ds-search-wrap:focus-within { border-color: #60a5fa; box-shadow: 0 0 20px rgba(59,130,246,0.15); } .ds-search-icon { flex-shrink: 0; margin-right: 16px; } .ds-search-input { background: transparent; border: none; outline: none; width: 100%; font-family: 'Geist', system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; color: #e2e8f0; } .ds-search-input::placeholder { color: #334155; } .ds-search-kbd { display: none; align-items: center; gap: 4px; padding: 4px 8px; background: #1e293b; border-radius: 4px; font-size: 10px; color: #475569; margin-left: 16px; } @media (min-width: 768px) { .ds-search-kbd { display: flex; } }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip-default",
+      "description": "Filter chip with pill shape, defaults to subdued state.",
+      "html": "<button class=\"ds-chip\">LLM</button><button class=\"ds-chip ds-chip-active\">API</button>",
+      "css": ".ds-chip { padding: 8px 20px; border-radius: 9999px; font-family: 'Geist', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.15s; cursor: pointer; border: 1px solid rgba(51,65,85,0.3); background: #1a2538; color: #94a3b8; } .ds-chip:hover { border-color: #60a5fa; color: #60a5fa; } .ds-chip-active { background: rgba(59,130,246,0.15); color: #60a5fa; border-color: #60a5fa; }"
+    },
+    {
+      "name": "Toast Notification",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Floating notification with icon, color-coded by type.",
+      "html": "<div class=\"ds-toast ds-toast-success\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M22 11.08V12a10 10 0 11-5.93-9.14\" stroke=\"#4ade80\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 4L12 14.01l-3-3\" stroke=\"#4ade80\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-toast-msg\">Provider saved successfully</span></div>",
+      "css": ".ds-toast { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; border: 1px solid; backdrop-filter: blur(12px); box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; animation: ds-slide-up 0.3s ease-out; } @keyframes ds-slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } .ds-toast-success { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); color: #4ade80; } .ds-toast-error { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: #f87171; } .ds-toast-info { background: rgba(96,165,250,0.1); border-color: rgba(96,165,250,0.3); color: #60a5fa; } .ds-toast-msg { white-space: nowrap; }"
+    },
+    {
+      "name": "Navigation Header",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Fixed top navigation with glass blur, centered links.",
+      "html": "<nav class=\"ds-nav\"><div class=\"ds-nav-inner\"><a class=\"ds-nav-logo\" href=\"/\"><div class=\"ds-nav-logo-icon\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 2a10 10 0 1010 10M12 2a10 10 0 00-10 10m10-10L2 12m10-10l10 10M2 12h20\" stroke=\"#60a5fa\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke=\"#60a5fa\" stroke-width=\"2\"/></svg></div><span class=\"ds-nav-logo-text\">AI Providers</span></a><div class=\"ds-nav-links\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"/\">Explore</a><a class=\"ds-nav-link\" href=\"/categories\">Categories</a><a class=\"ds-nav-link\" href=\"/saved\">Saved</a></div></div></nav>",
+      "css": ".ds-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(15,23,42,0.8); backdrop-filter: blur(24px); border-bottom: 1px solid rgba(51,65,85,0.3); } .ds-nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 64px; height: 80px; } .ds-nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; transition: transform 0.15s; } .ds-nav-logo:active { transform: scale(0.95); } .ds-nav-logo-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(37,99,235,0.2); display: flex; align-items: center; justify-content: center; } .ds-nav-logo-text { font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -0.02em; color: #60a5fa; } .ds-nav-links { display: none; gap: 40px; } @media (min-width: 768px) { .ds-nav-links { display: flex; } } .ds-nav-link { font-family: 'Geist', system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; color: #94a3b8; text-decoration: none; transition: color 0.15s; } .ds-nav-link:hover { color: #60a5fa; } .ds-nav-link-active { color: #60a5fa; font-weight: 700; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Monospace code snippet in dark container with emerald text.",
+      "html": "<div class=\"ds-code-block\"><pre><code>curl -X POST https://api.example.com/v1/chat \\\n  -H \"Authorization: Bearer YOUR_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\": \"example\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'</code></pre></div>",
+      "css": ".ds-code-block { background: #020617; border: 1px solid rgba(51,65,85,0.6); border-radius: 12px; padding: 16px; overflow-x: auto; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); } .ds-code-block pre { margin: 0; } .ds-code-block code { font-family: 'Geist', monospace; font-size: 13px; font-weight: 400; line-height: 1.5; color: #4ade80; white-space: pre; }"
+    },
+    {
+      "name": "Bottom Navigation (Mobile)",
+      "kind": "nav",
+      "refersTo": "nav-bottom",
+      "description": "Fixed bottom nav for mobile with pill-shaped active state.",
+      "html": "<nav class=\"ds-bottom-nav\"><a class=\"ds-bottom-item\" href=\"/\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"12\" r=\"10\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z\" stroke=\"#94a3b8\" stroke-width=\"2\"/></svg><span>Explore</span></a><a class=\"ds-bottom-item ds-bottom-active\" href=\"/categories\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4 4h16v16H4z\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><path d=\"M9 9h6v6H9z\" stroke=\"#e2e8f0\" stroke-width=\"2\"/></svg><span>Categories</span></a><a class=\"ds-bottom-item\" href=\"/saved\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z\" stroke=\"#94a3b8\" stroke-width=\"2\"/></svg><span>Saved</span></a></nav>",
+      "css": ".ds-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-around; align-items: center; padding: 8px 16px; background: rgba(26,37,56,0.9); backdrop-filter: blur(12px); border-top: 1px solid rgba(51,65,85,0.2); border-radius: 12px 12px 0 0; } @media (min-width: 768px) { .ds-bottom-nav { display: none; } } .ds-bottom-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-family: 'Geist', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.15s; cursor: pointer; } .ds-bottom-item:active { transform: scale(0.9); } .ds-bottom-active { background: rgba(37,99,235,0.2); color: #dbeafe; border-radius: 9999px; padding: 4px 16px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Developer's Observatory",
+    "overview": "A precision instrument for exploring the AI provider landscape — clean, dark, and observatory-quiet. The interface recedes so the data speaks. Every surface is a deliberate layer in the dark, like star charts on a black field, with blue phosphor accents that signal interactivity without competing for attention. Cards float as glass specimens in the dark, each one a curated artifact you can pick up, inspect, and bookmark.\n\nThis is not a marketplace or a directory listing. It is a focused research tool for developers who value speed, clarity, and zero friction. The design is dark-first (light mode is a secondary concern), uses glassmorphism to create depth without heavy shadows, and treats whitespace as a premium asset. The single blue primary color is used sparingly — on interactive elements, active states, and the logo — preserving its signal value.",
+    "keyCharacteristics": [
+      "Dark-first, light-secondary: dark mode is the default and the hero experience",
+      "Glass cards with blur: depth through frosted transparency, not drop shadows",
+      "Single blue accent: primary used on <=10% of any screen",
+      "Mono-type system: Geist throughout, relying on weight and size for hierarchy",
+      "Developer-focused: code blocks in emerald, keyboard shortcuts exposed, API-first copy"
+    ],
+    "rules": [
+      { "name": "The Rarity Rule", "body": "Primary blue appears on less than 10% of any screen at rest. Interactive elements earn the accent only in active, hover, or selected state. At rest, they sit in surface-container and outline-variant. The glow is earned, not default.", "section": "colors" },
+      { "name": "The Single-Family Rule", "body": "Geist is the only typeface. Hierarchy comes from weight, size, and tracking — never from switching to a second family. The one exception is code blocks, which use Geist's monospace axis.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest. Elevation is a response to state — hover, focus, active — and is always accompanied by motion (0.3s cubic-bezier transition). No surface is lifted without a reason.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the glass card pattern for all content containers — never use solid-filled cards.",
+      "Do apply primary sparingly. An active chip, a hover state, or a bookmark icon is enough blue for one card.",
+      "Do keep the search bar as the hero's centerpiece. It is the primary interaction on the home page.",
+      "Do use Material Symbols Outlined (FILL=0 at rest, FILL=1 for active) for all icons. Never replace with emoji.",
+      "Do maintain a 65-75 character max line length for body text in cards and detail views.",
+      "Do use the 4px spacing scale (unit-xs through unit-xl) consistently for all margins and padding."
+    ],
+    "donts": [
+      "Don't use drop shadows as the primary depth mechanism. Use glass blur + ambient glow instead.",
+      "Don't add secondary or tertiary accent colors. The system supports only one accent (primary blue).",
+      "Don't use gradient text, ornate borders, or decorative illustrations. The design is technical and minimal.",
+      "Don't add glass/blur effects as decoration without a purpose — every blurred surface should have content behind it worth seeing.",
+      "Don't use rounded corners larger than 12px (rounded-xl) on primary surfaces. Reserve 16px for the bottom nav only.",
+      "Don't split the type system — Geist everywhere, at every size. No secondary font, no serif, no handwritten.",
+      "Don't hardcode colors. Every surface, text, and border must reference CSS custom properties from globals.css."
+    ]
+  }
+}

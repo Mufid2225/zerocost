@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Providers | AI Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      background-color: #0b1326;
+      font-family: 'Geist', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .filled-icon {
+      font-variation-settings: 'FILL' 1;
+    }
+    .glass-card {
+      background: #171f33;
+      border: 1px solid #424754;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      border-color: #adc6ff;
+      background: #1f2942;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface": "#121317",
+                  "secondary-container": "#424754",
+                  "surface-bright": "#38393d",
+                  "tertiary-fixed-dim": "#ebc06e",
+                  "on-secondary": "#2b303d",
+                  "on-surface": "#e3e2e7",
+                  "surface-variant": "#343538",
+                  "tertiary-container": "#ebc06e",
+                  "surface-container-highest": "#343538",
+                  "tertiary": "#ffdea4",
+                  "error": "#ffb4ab",
+                  "error-container": "#93000a",
+                  "secondary-fixed": "#dee2f2",
+                  "background": "#121317",
+                  "primary-fixed-dim": "#adc6ff",
+                  "on-secondary-fixed": "#161b27",
+                  "primary": "#d8e2ff",
+                  "on-secondary-container": "#b0b5c4",
+                  "primary-container": "#adc6ff",
+                  "on-error": "#690005",
+                  "outline-variant": "#44474f",
+                  "inverse-primary": "#455e90",
+                  "on-surface-variant": "#c4c6d0",
+                  "outline": "#8e909a",
+                  "on-tertiary-fixed-variant": "#5d4200",
+                  "surface-tint": "#adc6ff",
+                  "secondary-fixed-dim": "#c2c6d6",
+                  "surface-container-high": "#292a2d",
+                  "on-tertiary-fixed": "#261900",
+                  "primary-fixed": "#d8e2ff",
+                  "surface-dim": "#121317",
+                  "surface-container-low": "#1a1b1f",
+                  "on-tertiary-container": "#6c4d01",
+                  "on-error-container": "#ffdad6",
+                  "on-secondary-fixed-variant": "#424754",
+                  "tertiary-fixed": "#ffdea5",
+                  "surface-container": "#1e1f23",
+                  "inverse-surface": "#e3e2e7",
+                  "inverse-on-surface": "#2f3034",
+                  "on-primary": "#122f5f",
+                  "on-tertiary": "#412d00",
+                  "on-primary-fixed": "#001a42",
+                  "on-primary-fixed-variant": "#2c4677",
+                  "secondary": "#c2c6d6",
+                  "on-primary-container": "#385283",
+                  "on-background": "#e3e2e7",
+                  "surface-container-lowest": "#0d0e11"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "sm": "8px",
+                  "xs": "4px",
+                  "gutter": "20px",
+                  "base": "4px",
+                  "lg": "24px",
+                  "container-max": "1280px",
+                  "md": "16px",
+                  "xl": "40px"
+          },
+          "fontFamily": {
+                  "headline-md": ["Geist"],
+                  "mono-sm": ["Geist Mono"],
+                  "body-lg": ["Geist"],
+                  "label-md": ["Geist"],
+                  "headline-lg": ["Geist"],
+                  "body-sm": ["Geist"],
+                  "headline-lg-mobile": ["Geist"]
+          },
+          "fontSize": {
+                  "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                  "mono-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                  "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                  "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container border-b border-outline-variant">
+<div class="flex justify-between items-center px-gutter w-full max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="hub">hub</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">AI Providers</span>
+</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:bg-surface-bright/50 px-2 py-1 transition-colors duration-200 font-label-md text-label-md" href="#">Explore</a>
+<a class="text-on-surface-variant hover:bg-surface-bright/50 px-2 py-1 transition-colors duration-200 font-label-md text-label-md" href="#">Categories</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary px-2 py-1 font-label-md text-label-md" href="#">Saved</a>
+</nav>
+<div class="flex items-center">
+<button class="material-symbols-outlined md:hidden text-on-surface-variant" data-icon="menu">menu</button>
+<button class="hidden md:block bg-surface-bright/20 hover:bg-surface-bright/40 px-lg py-sm rounded text-primary-fixed-dim font-label-md text-label-md border border-outline-variant">Explore</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 md:pb-32 px-gutter max-w-container-max mx-auto">
+<!-- Hero Section -->
+<div class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Your Saved Providers</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Quick access to your favorite AI tools</p>
+</div>
+<!-- Empty State Section -->
+<section class="mb-xl p-xl border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 mb-md flex items-center justify-center text-on-surface-variant/40">
+<span class="material-symbols-outlined !text-[64px]" data-icon="bookmark">bookmark</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">No saved providers yet</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-lg">Browse the directory and save providers you want to revisit</p>
+<button class="bg-primary-container text-on-primary-fixed hover:brightness-110 transition-all font-label-md text-label-md px-xl py-md rounded-lg shadow-lg">
+        Explore Providers
+      </button>
+</section>
+<!-- Reference List Section -->
+<section>
+<header class="mb-md">
+<h3 class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant opacity-70">Reference List</h3>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Item 1: Hugging Face -->
+<div class="glass-card p-md rounded-lg flex flex-col justify-between h-full group">
+<div>
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 bg-[#FFD700]/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[#FFD700]" data-icon="smart_toy">smart_toy</span>
+</div>
+<span class="material-symbols-outlined text-primary-fixed-dim filled-icon" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Hugging Face</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ML community platform</p>
+</div>
+<div class="mt-xl flex justify-end">
+<span class="font-label-md text-label-md text-outline">saved 2h ago</span>
+</div>
+</div>
+<!-- Item 2: Groq -->
+<div class="glass-card p-md rounded-lg flex flex-col justify-between h-full group">
+<div>
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 bg-[#00FF85]/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[#00FF85]" data-icon="speed">speed</span>
+</div>
+<span class="material-symbols-outlined text-primary-fixed-dim filled-icon" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Groq</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ultra-fast AI inference</p>
+</div>
+<div class="mt-xl flex justify-end">
+<span class="font-label-md text-label-md text-outline">saved 1d ago</span>
+</div>
+</div>
+<!-- Item 3: Anthropic -->
+<div class="glass-card p-md rounded-lg flex flex-col justify-between h-full group">
+<div>
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 bg-[#adc6ff]/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[#adc6ff]" data-icon="shield">shield</span>
+</div>
+<span class="material-symbols-outlined text-primary-fixed-dim filled-icon" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Anthropic</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">AI safety research</p>
+</div>
+<div class="mt-xl flex justify-end">
+<span class="font-label-md text-label-md text-outline">saved 3d ago</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-4 md:hidden bg-surface-container-low border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-md text-label-md">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-label-md text-label-md">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined filled-icon" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="font-label-md text-label-md">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-lg w-full max-w-container-max mx-auto gap-md">
+<div class="flex items-center gap-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">AI Providers</span>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 AI Providers Directory</span>
+<div class="flex gap-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interactions for bookmark toggles
+    document.querySelectorAll('[data-icon="bookmark"]').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+        if (isFilled) {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          icon.classList.remove('text-primary-fixed-dim');
+          icon.classList.add('text-outline');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.classList.add('text-primary-fixed-dim');
+          icon.classList.remove('text-outline');
+        }
+      });
+    });
+  </script>
+</body></html>

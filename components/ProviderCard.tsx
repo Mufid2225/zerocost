@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { type Provider } from '@/data/providers';
+import { useBookmarks } from '@/hooks';
+import { useToast } from './ToastProvider';
 
 const iconMap: Record<string, string> = {
   'hugging-face': 'smart_toy',
@@ -31,6 +33,10 @@ export default function ProviderCard({
   description,
   tags,
 }: Provider) {
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const { toast } = useToast();
+  const bookmarked = isBookmarked(slug);
+
   return (
     <article className="glass-card p-6 rounded-xl flex flex-col h-full group">
       <div className="flex justify-between items-start mb-6">
@@ -39,11 +45,24 @@ export default function ProviderCard({
         >
           <span className="material-symbols-outlined">{iconMap[slug] || 'category'}</span>
         </div>
-        <span className="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">
-          bookmark
-        </span>
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            toggleBookmark(slug);
+            toast(
+              bookmarked ? `${name} removed from saved` : `${name} saved`,
+              'success'
+            );
+          }}
+          className={`transition-colors ${bookmarked ? 'text-primary' : 'text-outline cursor-pointer hover:text-primary'}`}
+          aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
+        >
+          <span className={`material-symbols-outlined ${bookmarked ? 'filled-icon' : ''}`}>
+            bookmark
+          </span>
+        </button>
       </div>
-      <h3 className="font-h3 text-h3 text-white mb-2 group-hover:text-primary transition-colors">
+      <h3 className="font-h3 text-h3 text-on-surface mb-2 group-hover:text-primary transition-colors">
         {name}
       </h3>
       <p className="font-body text-body text-on-surface-variant flex-grow mb-6 leading-relaxed">

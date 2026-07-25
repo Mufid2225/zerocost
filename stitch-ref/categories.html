@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Categories | AI Providers Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#adc6ff",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "surface-tint": "#adc6ff",
+                    "on-error": "#690005",
+                    "tertiary": "#ffb786",
+                    "outline": "#8c909f",
+                    "surface": "#0b1326",
+                    "on-primary-container": "#00285d",
+                    "surface-container": "#171f33",
+                    "secondary-container": "#0267b8",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-tertiary-container": "#461f00",
+                    "on-surface-variant": "#c2c6d6",
+                    "secondary": "#a4c9ff",
+                    "inverse-surface": "#dae2fd",
+                    "on-primary": "#002e6a",
+                    "surface-container-highest": "#2d3449",
+                    "primary": "#adc6ff",
+                    "surface-bright": "#31394d",
+                    "outline-variant": "#424754",
+                    "on-secondary": "#00315d",
+                    "on-primary-fixed-variant": "#004395",
+                    "primary-container": "#4d8eff",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#001c39",
+                    "on-tertiary": "#502400",
+                    "tertiary-container": "#df7412",
+                    "on-secondary-fixed-variant": "#004883",
+                    "secondary-fixed": "#d4e3ff",
+                    "background": "#0b1326",
+                    "surface-container-lowest": "#060e20",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-container": "#d6e5ff",
+                    "inverse-primary": "#005ac2",
+                    "error": "#ffb4ab",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#dae2fd",
+                    "surface-container-low": "#131b2e",
+                    "secondary-fixed-dim": "#a4c9ff",
+                    "surface-container-high": "#222a3d",
+                    "on-tertiary-fixed": "#311400",
+                    "surface-variant": "#2d3449",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-surface": "#dae2fd",
+                    "on-primary-fixed": "#001a42",
+                    "surface-dim": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "unit-md": "16px",
+                    "unit-xs": "4px",
+                    "unit-xl": "48px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "unit-sm": "8px",
+                    "unit-lg": "24px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            font-family: 'Geist', sans-serif;
+            color: #dae2fd;
+        }
+        .glass-card {
+            background: #171f33;
+            border: 1px solid #424754;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: #adc6ff;
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pill-badge {
+            background: rgba(173, 198, 255, 0.1);
+            border: 1px solid rgba(173, 198, 255, 0.2);
+            color: #adc6ff;
+        }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-unit-sm">
+<img alt="AI Providers Logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLvQbw5RcAqE87ADq5MZa9UqeTOXHSLJwejpYdI4POE_aWZYnlCY1-07DXD3gkly3aLevwVwEq6wYvOZB9qLK92sgyY4V-N8xoi3WTdORtV1Xkrn-zdgPXIgxIA-1S8XGxWJ9JCu_1zgWZBaRTlWQacK_PJxNhoqr2I7uUZ1ELGz9cFgj42yKAggTp6iDSIx2wy0z4P7PMXi0Qwjc_SbkndZZkM5YTpQKKAuMOtAVoGLhPT3Sr1H_Df-1o7S"/>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">AI Providers</span>
+</div>
+<nav class="hidden md:flex items-center gap-unit-lg">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Explore</a>
+<a class="font-body-md text-primary font-bold transition-colors duration-200" href="#">Categories</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Saved</a>
+</nav>
+<button class="md:hidden text-on-surface p-unit-xs active:scale-95 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mb-unit-xl text-center md:text-left">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-unit-sm">
+                Browse by Category
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Find the right AI tools for your needs from our curated directory of specialized providers.
+            </p>
+</section>
+<!-- Category Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+<!-- Category 1 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">smart_toy</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">5 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Large Language Models</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Chatbots, text generation, and conversational AI</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">palette</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">2 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Image Generation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">AI-powered image creation and editing</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">api</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">8 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">API Services</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Direct API access and integrations</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">code</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">4 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Open Source</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Community-driven open models and tools</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Category 5 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">dynamic_form</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">3 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Multimodal</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Text, image, audio, and video AI</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Category 6 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">database</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">2 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Embeddings</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Vector embeddings and semantic search</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Category 7 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">cloud_upload</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">3 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Deployment</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Cloud hosting and model deployment</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Category 8 -->
+<div class="glass-card rounded-xl p-unit-lg flex flex-col h-full relative group cursor-pointer">
+<div class="flex justify-between items-start mb-unit-lg">
+<div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">shield</span>
+</div>
+<span class="pill-badge px-3 py-1 rounded-full text-label-sm font-label-sm">2 Providers</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Safety & Research</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">AI safety and research organizations</p>
+<div class="mt-unit-lg flex items-center text-primary font-label-sm uppercase tracking-wider gap-unit-xs group-hover:translate-x-1 transition-transform">
+<span>Explore</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-2 px-4 md:hidden bg-surface-container/90 backdrop-blur-lg border-t border-outline-variant/20 shadow-[0_-4px_12px_rgba(2,6,23,0.5)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-sm text-label-sm">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full relative bg-surface-container-lowest border-t border-outline-variant/10 mt-12 pb-24 md:pb-0">
+<div class="flex flex-col md:flex-row justify-between items-center py-unit-xl px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
+<div class="mb-unit-lg md:mb-0">
+<span class="font-headline-md text-primary">AI Providers</span>
+<p class="font-body-md text-on-surface-variant mt-2 text-sm">© 2024 AI Providers Directory. All rights reserved.</p>
+</div>
+<div class="flex gap-unit-lg">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.98) translateY(-4px)';
+                setTimeout(() => {
+                    card.style.transform = 'scale(1) translateY(-4px)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

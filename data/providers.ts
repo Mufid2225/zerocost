@@ -12,6 +12,9 @@ export type Provider = {
   codeExample?: { label: string; code: string; note?: string };
   features?: string[];
   relatedSlugs?: string[];
+  status?: 'published' | 'draft';
+  pricing?: 'free' | 'freemium' | 'paid';
+  rateLimit?: string;
 };
 
 export const allProviders: Provider[] = [
@@ -53,6 +56,8 @@ export const allProviders: Provider[] = [
       'API Key authentication',
     ],
     relatedSlugs: ['anthropic', 'google-gemini'],
+    pricing: 'free',
+    rateLimit: '1000 req/day',
   },
   {
     slug: 'anthropic',
@@ -97,6 +102,8 @@ export const allProviders: Provider[] = [
       'Safety-first design',
     ],
     relatedSlugs: ['hugging-face', 'openai'],
+    pricing: 'free',
+    rateLimit: '20 req/min',
   },
   {
     slug: 'google-gemini',
@@ -139,6 +146,8 @@ export const allProviders: Provider[] = [
       'Vertex AI integration',
     ],
     relatedSlugs: ['hugging-face', 'groq'],
+    pricing: 'free',
+    rateLimit: '60 req/min',
   },
   {
     slug: 'mistral-ai',
@@ -181,6 +190,8 @@ export const allProviders: Provider[] = [
       'Available on major clouds',
     ],
     relatedSlugs: ['groq', 'hugging-face'],
+    pricing: 'free',
+    rateLimit: '500K tokens/day',
   },
   {
     slug: 'groq',
@@ -223,6 +234,8 @@ export const allProviders: Provider[] = [
       'Real-time streaming',
     ],
     relatedSlugs: ['mistral-ai', 'hugging-face'],
+    pricing: 'free',
+    rateLimit: '30 req/min',
   },
   {
     slug: 'replicate',
@@ -266,6 +279,8 @@ export const allProviders: Provider[] = [
       'Webhook notifications',
     ],
     relatedSlugs: ['hugging-face', 'groq'],
+    pricing: 'free',
+    rateLimit: 'Pay-as-you-go',
   },
   {
     slug: 'openai',
@@ -308,6 +323,8 @@ export const allProviders: Provider[] = [
       'Assistants API',
     ],
     relatedSlugs: ['anthropic', 'google-gemini'],
+    pricing: 'freemium',
+    rateLimit: 'Varies by tier',
   },
   {
     slug: 'cohere',
@@ -351,6 +368,8 @@ export const allProviders: Provider[] = [
       'Enterprise security',
     ],
     relatedSlugs: ['openai', 'anthropic'],
+    pricing: 'free',
+    rateLimit: '100 req/min',
   },
   {
     slug: 'deepseek',
@@ -393,6 +412,8 @@ export const allProviders: Provider[] = [
       '1M token context',
     ],
     relatedSlugs: ['mistral-ai', 'groq'],
+    pricing: 'free',
+    rateLimit: '500K tokens',
   },
 ];
 

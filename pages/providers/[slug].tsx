@@ -2,7 +2,10 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import type { NextPage } from 'next';
 import Head from 'next/head';
+import Layout from '@components/Layout';
+import { useToast } from '@components/ToastProvider';
 import { allProviders, providerBySlug } from '@/data/providers';
+import { useBookmarks } from '@/hooks';
 import { useState } from 'react';
 
 const iconMap: Record<string, string> = {
@@ -67,6 +70,10 @@ const ProviderDetail: NextPage = () => {
     }
   };
 
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const { toast } = useToast();
+  const bookmarked = isBookmarked(provider.slug);
+
   return (
     <>
       <Head>
@@ -75,30 +82,35 @@ const ProviderDetail: NextPage = () => {
       </Head>
 
       <div className="bg-surface text-on-surface min-h-screen selection:bg-primary-container/40 selection:text-on-primary-container">
-        {/* Header */}
-        <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
-          <nav className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-16 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Link href="/" className="active:scale-95 transition-transform text-primary">
-                <span className="material-symbols-outlined">arrow_back</span>
-              </Link>
-              <span className="font-h3 text-h3 text-primary">Provider Details</span>
-            </div>
-          </nav>
-        </header>
-
-        <div className="h-16" />
-
-        <main className="max-w-2xl mx-auto px-margin-mobile py-xl">
+        <Layout backLink="/">
           {/* Hero Card */}
           <section className="glass-card p-6 rounded-xl mb-6">
             <div className="flex items-start gap-4 mb-4">
               <div className={`w-16 h-16 rounded-xl flex items-center justify-center ${accentBgs[provider.slug] || 'bg-primary/10 text-primary'}`}>
                 <span className="material-symbols-outlined text-3xl">{iconMap[provider.slug] || 'category'}</span>
               </div>
-              <div>
-                <h2 className="font-h2 text-h2 text-white mb-1">{provider.name}</h2>
-                <p className="font-body-sm text-on-surface-variant leading-relaxed">{provider.description}</p>
+              <div className="flex-1">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <h2 className="font-h2 text-h2 text-on-surface mb-1">{provider.name}</h2>
+                    <p className="font-body-sm text-on-surface-variant leading-relaxed">{provider.description}</p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      toggleBookmark(provider.slug);
+                      toast(
+                        bookmarked ? `${provider.name} removed from saved` : `${provider.name} saved`,
+                        'success'
+                      );
+                    }}
+                    className={`ml-4 shrink-0 transition-colors ${bookmarked ? 'text-primary' : 'text-outline hover:text-primary'}`}
+                    aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
+                  >
+                    <span className={`material-symbols-outlined text-2xl ${bookmarked ? 'filled-icon' : ''}`}>
+                      bookmark
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -141,7 +153,7 @@ const ProviderDetail: NextPage = () => {
             <section className="glass-card p-6 rounded-xl mb-6">
               <div className="flex items-center gap-2 mb-4">
                 <span className="material-symbols-outlined text-primary">stars</span>
-                <h3 className="font-label text-label text-white">Free Tier</h3>
+                <h3 className="font-label text-label text-on-surface">Free Tier</h3>
               </div>
               <ul className="space-y-3">
                 {provider.freeTier.map((item) => (
@@ -222,7 +234,7 @@ const ProviderDetail: NextPage = () => {
           {/* Related Providers */}
           {relatedProviders.length > 0 && (
             <section className="mb-12">
-              <h3 className="font-h3 text-h3 text-white mb-4">Related Providers</h3>
+              <h3 className="font-h3 text-h3 text-on-surface mb-4">Related Providers</h3>
               <div className="flex gap-4 overflow-x-auto pb-4 -mx-margin-mobile px-margin-mobile no-scrollbar">
                 {relatedProviders.map((rp) =>
                   rp ? (
@@ -234,7 +246,7 @@ const ProviderDetail: NextPage = () => {
                       <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-2 ${accentBgs[rp.slug] || 'bg-primary/10 text-primary'}`}>
                         <span className="material-symbols-outlined text-sm">{iconMap[rp.slug] || 'category'}</span>
                       </div>
-                      <h4 className="font-label text-label text-white">{rp.name}</h4>
+                        <h4 className="font-label text-label text-on-surface">{rp.name}</h4>
                       <p className="font-body-sm text-xs text-on-surface-variant">{rp.description}</p>
                     </Link>
                   ) : null
@@ -242,25 +254,7 @@ const ProviderDetail: NextPage = () => {
               </div>
             </section>
           )}
-        </main>
-
-        {/* Footer */}
-        <footer className="w-full border-t border-outline-variant/10 bg-surface-container-lowest">
-          <div className="max-w-container-max mx-auto px-margin-mobile py-unit-xl flex flex-col items-center gap-4">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary opacity-70">memory</span>
-              <span className="font-h3 text-h3 text-primary opacity-70">AI Providers</span>
-            </div>
-            <div className="flex gap-6 font-body-sm text-body-sm text-on-surface-variant">
-              <span className="hover:text-primary cursor-pointer transition-colors">Terms</span>
-              <span className="hover:text-primary cursor-pointer transition-colors">Privacy</span>
-              <span className="hover:text-primary cursor-pointer transition-colors">Contact</span>
-            </div>
-            <p className="font-body-sm text-xs text-on-surface-variant/50">
-              &copy; {new Date().getFullYear()} AI Providers Directory. All rights reserved.
-            </p>
-          </div>
-        </footer>
+        </Layout>
       </div>
     </>
   );
