@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@shadcn/ui": "latest",
+    "geist": "^1.7.2",
     "next": "14.2.3",
     "react": "18.2.0",
     "react-dom": "18.2.0",
@@ -19,6 +19,7 @@
   "devDependencies": {
     "@types/node": "^20.12.5",
     "@types/react": "^18.2.57",
+    "autoprefixer": "^10.5.4",
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.3",
     "typescript": "5.4.5"

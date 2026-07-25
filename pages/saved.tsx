@@ -4,30 +4,7 @@ import Link from 'next/link';
 import Layout from '@components/Layout';
 import { useBookmarks } from '@/hooks';
 import { providerBySlug } from '@/data/providers';
-
-const iconMap: Record<string, string> = {
-  'hugging-face': 'smart_toy',
-  anthropic: 'shield',
-  'google-gemini': 'dynamic_form',
-  'mistral-ai': 'bolt',
-  groq: 'speed',
-  replicate: 'terminal',
-  openai: 'auto_awesome',
-  cohere: 'neurology',
-  deepseek: 'psychology',
-};
-
-const accentBgs: Record<string, string> = {
-  'hugging-face': 'bg-yellow-500/20 text-yellow-400',
-  anthropic: 'bg-primary/20 text-primary',
-  'google-gemini': 'bg-blue-500/20 text-blue-400',
-  'mistral-ai': 'bg-orange-500/20 text-orange-400',
-  groq: 'bg-green-500/20 text-green-400',
-  replicate: 'bg-purple-500/20 text-purple-400',
-  openai: 'bg-emerald-500/20 text-emerald-400',
-  cohere: 'bg-pink-500/20 text-pink-400',
-  deepseek: 'bg-indigo-500/20 text-indigo-400',
-};
+import { iconMap, accentBgs } from '@/data/iconMap';
 
 const SavedPage: NextPage = () => {
   const { bookmarks, mounted } = useBookmarks();

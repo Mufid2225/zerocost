@@ -4,7 +4,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '@components/Layout';
 import { useToast } from '@components/ToastProvider';
-import { allProviders, categories, type Provider } from '@/data/providers';
+import { allProviders, type Provider } from '@/data/providers';
+import { iconMap } from '@/data/iconMap';
 
 const ADMIN_PASSWORD = 'zerocost2026';
 

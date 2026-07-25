@@ -64,7 +64,7 @@ module.exports = {
         'body-lg': ['Geist', 'system-ui', 'sans-serif'],
         'body-sm': ['Geist', 'system-ui', 'sans-serif'],
         label: ['Geist', 'system-ui', 'sans-serif'],
-        code: ['Geist', 'system-ui', 'sans-serif'],
+        code: ['Geist Mono', 'monospace'],
       },
       fontSize: {
         h1: ['36px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],

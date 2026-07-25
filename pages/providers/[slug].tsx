@@ -5,37 +5,16 @@ import Head from 'next/head';
 import Layout from '@components/Layout';
 import { useToast } from '@components/ToastProvider';
 import { allProviders, providerBySlug } from '@/data/providers';
+import { iconMap, accentBgs } from '@/data/iconMap';
 import { useBookmarks } from '@/hooks';
 import { useState } from 'react';
-
-const iconMap: Record<string, string> = {
-  'hugging-face': 'smart_toy',
-  anthropic: 'shield',
-  'google-gemini': 'dynamic_form',
-  'mistral-ai': 'bolt',
-  groq: 'speed',
-  replicate: 'terminal',
-  openai: 'auto_awesome',
-  cohere: 'neurology',
-  deepseek: 'psychology',
-};
-
-const accentBgs: Record<string, string> = {
-  'hugging-face': 'bg-yellow-500/10 text-yellow-500',
-  anthropic: 'bg-primary/10 text-primary',
-  'google-gemini': 'bg-blue-500/10 text-blue-400',
-  'mistral-ai': 'bg-orange-500/10 text-orange-400',
-  groq: 'bg-green-500/10 text-green-400',
-  replicate: 'bg-purple-500/10 text-purple-400',
-  openai: 'bg-emerald-500/10 text-emerald-400',
-  cohere: 'bg-pink-500/10 text-pink-400',
-  deepseek: 'bg-indigo-500/10 text-indigo-400',
-};
 
 const ProviderDetail: NextPage = () => {
   const router = useRouter();
   const { slug } = router.query;
   const [copied, setCopied] = useState(false);
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const { toast } = useToast();
 
   const provider = providerBySlug(slug as string);
 
@@ -70,8 +49,6 @@ const ProviderDetail: NextPage = () => {
     }
   };
 
-  const { isBookmarked, toggleBookmark } = useBookmarks();
-  const { toast } = useToast();
   const bookmarked = isBookmarked(provider.slug);
 
   return (

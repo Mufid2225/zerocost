@@ -1,20 +1,13 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { NextPage } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import Layout from '@components/Layout';
 import ProviderCard from '@components/ProviderCard';
-import { allProviders, categories } from '@/data/providers';
-
-function useDebounce<T>(value: T, delay: number): T {
-  const [debouncedValue, setDebouncedValue] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedValue(value), delay);
-    return () => clearTimeout(timer);
-  }, [value, delay]);
-  return debouncedValue;
-}
+import { allProviders } from '@/data/providers';
+import { categories } from '@/data/categories';
+import { useDebounce } from '@/hooks';
 
 const Home: NextPage = () => {
   const router = useRouter();
@@ -30,10 +23,10 @@ const Home: NextPage = () => {
       const q = router.query.category as string;
       if (q) {
         const matched = categories.find(
-          (c) => c.toLowerCase() === q.toLowerCase()
+          (c) => c.id.toLowerCase() === q.toLowerCase()
         );
         if (matched) {
-          setActiveCategory(matched);
+          setActiveCategory(matched.label);
         }
       }
     }
@@ -109,17 +102,17 @@ const Home: NextPage = () => {
 
             {/* Filter Chips */}
             <div className="flex flex-wrap justify-center gap-3">
-              {categories.slice(0, 6).map((cat) => (
+              {categories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.label)}
                   className={`px-5 py-2 rounded-full font-label-sm text-label-sm transition-all ${
-                    activeCategory === cat
+                    activeCategory === cat.label
                       ? 'chip-active border border-primary/30'
                       : 'bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary'
                   }`}
                 >
-                  {cat === 'All' ? 'All Resources' : cat}
+                  {cat.id === 'all' ? 'All Resources' : cat.label}
                 </button>
               ))}
             </div>
