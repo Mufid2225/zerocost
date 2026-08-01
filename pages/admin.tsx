@@ -164,11 +164,11 @@ const AdminPage: NextPage = () => {
           <div className="w-full max-w-sm">
             <div className="text-center mb-8">
               <span className="material-symbols-outlined text-primary text-4xl mb-2">lock</span>
-              <h1 className="font-h3 text-h3 text-on-surface">Admin Access</h1>
+              <h1 className="font-sans text-2xl font-bold text-on-surface">Admin Access</h1>
             </div>
-            <div className="glass-card p-6 rounded-xl">
+            <div className="card-surface p-6 rounded-2xl">
               <input
-                className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none mb-4"
+                className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-4"
                 type="password"
                 placeholder="Enter password"
                 value={password}
@@ -177,7 +177,7 @@ const AdminPage: NextPage = () => {
               />
               <button
                 onClick={handleLogin}
-                className="w-full bg-primary text-on-primary py-3 rounded-xl font-bold hover:brightness-110 transition-all"
+                className="w-full bg-primary text-white py-3 rounded-xl font-bold hover:bg-primary-hover transition-all shadow-lg shadow-primary/25"
               >
                 Sign In
               </button>
@@ -195,8 +195,8 @@ const AdminPage: NextPage = () => {
         <Layout activePage="explore">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="font-h2 text-h2 text-on-surface mb-1">Admin Dashboard</h1>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">
+              <h1 className="font-sans text-2xl font-bold text-on-surface mb-1">Admin Dashboard</h1>
+              <p className="text-sm text-on-surface-variant">
                 {providers.length} providers — editing local storage
               </p>
             </div>
@@ -206,26 +206,26 @@ const AdminPage: NextPage = () => {
           </div>
 
           {/* Add/Edit Form */}
-          <section className="glass-card p-6 rounded-xl mb-8">
-            <h2 className="font-h3 text-h3 text-on-surface mb-4">
+          <section className="card-surface p-6 rounded-2xl mb-8">
+            <h2 className="font-sans text-lg font-semibold text-on-surface mb-4">
               {editing ? `Edit: ${editing}` : 'Add New Provider'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <input
-                className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
+                className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
                 placeholder="Name *"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value, initials: e.target.value ? e.target.value.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() : '' })}
               />
               <input
-                className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
+                className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
                 placeholder="Slug * (e.g. hugging-face)"
                 value={form.slug}
                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
               />
               <div className="md:col-span-2">
                 <textarea
-                  className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none resize-none"
+                  className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none resize-none"
                   placeholder="Description"
                   rows={2}
                   value={form.description}
@@ -234,7 +234,7 @@ const AdminPage: NextPage = () => {
               </div>
               <div className="md:col-span-2">
                 <textarea
-                  className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none resize-none"
+                  className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none resize-none"
                   placeholder="Long description (optional)"
                   rows={2}
                   value={form.longDescription || ''}
@@ -243,7 +243,7 @@ const AdminPage: NextPage = () => {
               </div>
               <div className="relative">
                 <input
-                  className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none pr-24"
+                  className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none pr-24"
                   placeholder="Website URL"
                   value={form.website}
                   onChange={(e) => setForm({ ...form, website: e.target.value })}
@@ -251,20 +251,20 @@ const AdminPage: NextPage = () => {
                 <button
                   onClick={fetchMetadata}
                   disabled={fetching}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-primary/10 text-primary px-3 py-1 rounded-lg text-label-sm hover:bg-primary/20 transition-colors disabled:opacity-50"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-primary/10 text-primary px-3 py-1 rounded-lg text-xs font-medium hover:bg-primary/20 transition-colors disabled:opacity-50"
                 >
                   {fetching ? 'Fetching...' : 'Fetch'}
                 </button>
               </div>
               <input
-                className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
+                className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
                 placeholder="Docs URL (optional)"
                 value={form.docsUrl || ''}
                 onChange={(e) => setForm({ ...form, docsUrl: e.target.value })}
               />
               <div className="md:col-span-2">
                 <input
-                  className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
+                  className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none"
                   placeholder="Tags (comma separated: API, Open Source, Free Tier)"
                   value={form.tags.join(', ')}
                   onChange={(e) => setForm({ ...form, tags: e.target.value.split(',').map((t: string) => t.trim()).filter(Boolean) })}
@@ -274,16 +274,16 @@ const AdminPage: NextPage = () => {
                 <label className="flex items-center gap-2 cursor-pointer">
                   <div
                     onClick={() => setForm({ ...form, status: form.status === 'published' ? 'draft' : 'published' })}
-                    className={`w-10 h-6 rounded-full transition-colors relative ${form.status === 'published' ? 'bg-primary' : 'bg-outline-variant'}`}
+                    className={`w-10 h-6 rounded-full transition-colors relative ${form.status === 'published' ? 'bg-primary' : 'bg-surface-border'}`}
                   >
                     <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-transform ${form.status === 'published' ? 'translate-x-5' : 'translate-x-1'}`} />
                   </div>
-                  <span className="font-label text-label text-on-surface capitalize">{form.status || 'draft'}</span>
+                  <span className="text-sm text-on-surface capitalize">{form.status || 'draft'}</span>
                 </label>
               </div>
               <div className="md:col-span-2">
                 <textarea
-                  className="w-full bg-surface-container border border-outline-variant/30 rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none resize-none font-code text-code"
+                  className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-on-surface focus:border-primary outline-none resize-none font-mono text-sm"
                   placeholder="Code snippet"
                   rows={4}
                   value={form.codeExample?.code || ''}
@@ -292,7 +292,7 @@ const AdminPage: NextPage = () => {
               </div>
             </div>
             <div className="flex gap-3">
-              <button onClick={handleSave} className="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-bold hover:brightness-110 transition-all">
+              <button onClick={handleSave} className="bg-primary text-white px-6 py-2.5 rounded-xl font-bold hover:bg-primary-hover transition-all shadow-lg shadow-primary/25">
                 {editing ? 'Update' : 'Add'} Provider
               </button>
               {editing && (
@@ -306,19 +306,19 @@ const AdminPage: NextPage = () => {
           {/* Provider List */}
           <section>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-h3 text-h3 text-on-surface">All Providers</h2>
+              <h2 className="font-sans text-lg font-semibold text-on-surface">All Providers</h2>
               <div className="flex items-center gap-3">
                 <button
                   onClick={checkAllHealth}
                   disabled={checking}
-                  className={`text-label-sm px-3 py-1.5 rounded-lg transition-colors ${checking ? 'bg-outline-variant text-on-surface-variant' : 'bg-primary/10 text-primary hover:bg-primary/20'}`}
+                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${checking ? 'bg-surface-elevated text-on-surface-variant' : 'bg-primary/10 text-primary hover:bg-primary/20'}`}
                 >
                   {checking ? 'Checking...' : 'Check Health'}
                 </button>
-                <span className="font-body-sm text-body-sm text-on-surface-variant">Show drafts</span>
+                <span className="text-sm text-on-surface-variant">Show drafts</span>
                 <div
                   onClick={() => setShowDrafts(!showDrafts)}
-                  className={`w-10 h-6 rounded-full transition-colors relative cursor-pointer ${showDrafts ? 'bg-primary' : 'bg-outline-variant'}`}
+                  className={`w-10 h-6 rounded-full transition-colors relative cursor-pointer ${showDrafts ? 'bg-primary' : 'bg-surface-border'}`}
                 >
                   <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-transform ${showDrafts ? 'translate-x-5' : 'translate-x-1'}`} />
                 </div>
@@ -330,7 +330,7 @@ const AdminPage: NextPage = () => {
                 .map((p) => (
                   <div
                     key={p.slug}
-                    className="glass-card p-4 rounded-xl flex items-center justify-between group"
+                    className="card-surface p-4 rounded-xl flex items-center justify-between group"
                   >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
@@ -338,22 +338,22 @@ const AdminPage: NextPage = () => {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <p className="font-label text-label text-on-surface">{p.name}</p>
+                        <p className="text-sm font-medium text-on-surface font-sans">{p.name}</p>
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                           (p.status || 'published') === 'published'
-                            ? 'bg-green-500/10 text-green-400'
-                            : 'bg-yellow-500/10 text-yellow-400'
+                            ? 'bg-success/10 text-success'
+                            : 'bg-warning/10 text-warning'
                         }`}>
                           {p.status || 'published'}
                         </span>
                         {health[p.slug] && (
                           <span className={`w-2 h-2 rounded-full ${
-                            health[p.slug] === 'up' ? 'bg-green-400' :
-                            health[p.slug] === 'down' ? 'bg-red-400' : 'bg-yellow-400'
+                            health[p.slug] === 'up' ? 'bg-success' :
+                            health[p.slug] === 'down' ? 'bg-error' : 'bg-warning'
                           }`} title={`API ${health[p.slug]}`} />
                         )}
                       </div>
-                        <p className="font-body-sm text-body-sm text-on-surface-variant">/{p.slug}</p>
+                        <p className="text-xs text-on-surface-variant">/{p.slug}</p>
                       </div>
                     </div>
                     <div className="flex gap-2">
@@ -365,7 +365,7 @@ const AdminPage: NextPage = () => {
                       </button>
                       <button
                         onClick={() => handleDelete(p.slug)}
-                        className="text-on-surface-variant hover:text-red-400 transition-colors p-1"
+                        className="text-on-surface-variant hover:text-error transition-colors p-1"
                       >
                         <span className="material-symbols-outlined text-lg">delete</span>
                       </button>

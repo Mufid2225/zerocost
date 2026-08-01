@@ -26,48 +26,64 @@ const bottomNav = [
 export default function Layout({ children, title, description, activePage, backLink }: LayoutProps) {
   return (
     <>
-      {/* Header */}
-      <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
-        <div className="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-20 w-full max-w-container-max mx-auto relative">
+      {/* Header — clean, fixed, blurred */}
+      <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-surface-border">
+        <div className="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
           {backLink ? (
             <>
               <div className="flex items-center gap-3">
-                <Link href={backLink} className="active:scale-95 transition-transform text-primary">
+                <Link
+                  href={backLink}
+                  className="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors"
+                >
                   <span className="material-symbols-outlined">arrow_back</span>
+                  <span className="font-sans text-h3 font-semibold">Provider Details</span>
                 </Link>
-                <span className="font-h3 text-h3 text-primary">Provider Details</span>
               </div>
               <ThemeToggle />
             </>
           ) : (
             <>
-              {/* Logo - left */}
-              <Link href="/" className="flex items-center gap-3 active:scale-95 transition-transform shrink-0 z-10">
-                <div className="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-primary text-xl">memory</span>
+              {/* Logo */}
+              <Link href="/" className="flex items-center gap-2.5 shrink-0 z-10">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
+                  <span className="material-symbols-outlined text-white text-lg">bolt</span>
                 </div>
-                <span className="font-h3 text-h3 text-primary tracking-tight">AI Providers</span>
+                <span className="font-sans text-h3 font-bold text-on-surface tracking-tight hidden sm:block">
+                  ZeroCost<span className="text-primary">.ai</span>
+                </span>
               </Link>
-              {/* Nav - dead center */}
-              <nav className="hidden md:flex items-center absolute left-1/2 -translate-x-1/2 gap-10 font-body text-body">
+
+              {/* Desktop Nav — center */}
+              <nav className="hidden md:flex items-center absolute left-1/2 -translate-x-1/2 gap-8">
                 {navLinks.map((link) => (
                   <Link
                     key={link.id}
                     href={link.href}
-                    className={`transition-colors ${
+                    className={`text-body-sm font-medium transition-colors ${
                       activePage === link.id
-                        ? 'text-primary font-bold'
-                        : 'text-on-surface-variant hover:text-primary'
+                        ? 'text-primary font-semibold'
+                        : 'text-on-surface-variant hover:text-on-surface'
                     }`}
                   >
                     {link.label}
                   </Link>
                 ))}
               </nav>
-              {/* Right: ThemeToggle + Mobile Menu */}
-              <div className="flex items-center gap-1 shrink-0 z-10">
+
+              {/* Right actions */}
+              <div className="flex items-center gap-2 shrink-0 z-10">
                 <ThemeToggle />
-                <button className="md:hidden text-on-surface-variant p-1 active:scale-95 transition-transform">
+                <Link
+                  href="https://github.com/Mufid2225/zerocost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1a1a2e] text-white text-body-sm font-semibold hover:bg-[#1a1a2e]/80 active:scale-[0.98] transition-all"
+                >
+                  <span className="material-symbols-outlined text-lg">code</span>
+                  GitHub
+                </Link>
+                <button className="md:hidden text-on-surface-variant p-2 active:scale-95 transition-transform">
                   <span className="material-symbols-outlined">menu</span>
                 </button>
               </div>
@@ -77,26 +93,34 @@ export default function Layout({ children, title, description, activePage, backL
       </header>
 
       {/* Main Content */}
-      <main className="pt-32 pb-24 md:pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <main className="pt-24 pb-24 md:pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto min-h-screen">
         {children}
       </main>
 
-      {/* Footer */}
-      <footer className="w-full bg-surface-container-lowest border-t border-outline-variant/10 mt-12 pb-24 md:pb-0">
-        <div className="flex flex-col md:flex-row justify-between items-center py-unit-xl px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
-          <div className="mb-unit-lg md:mb-0 flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary opacity-70">memory</span>
-            <span className="font-h3 text-h3 text-primary opacity-70">AI Providers</span>
-          </div>
-          <div className="flex flex-col md:flex-row items-center gap-md">
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
-              &copy; {new Date().getFullYear()} AI Providers Directory. All rights reserved.
+      {/* Footer — clean and minimal */}
+      <footer className="w-full border-t border-surface-border bg-surface-dim">
+        <div className="flex flex-col md:flex-row justify-between items-center py-12 px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
+          <div className="mb-8 md:mb-0">
+            <span className="font-sans text-h3 font-bold text-on-surface">
+              ZeroCost<span className="text-primary">.ai</span>
             </span>
-            <div className="flex gap-lg">
-              <span className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Terms</span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Privacy</span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Contact</span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">GitHub</span>
+            <p className="text-body-sm text-on-surface-tertiary mt-1">
+              Free AI providers, curated for developers.
+            </p>
+          </div>
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            <span className="text-body-sm text-on-surface-tertiary">
+              &copy; {new Date().getFullYear()} ZeroCost.ai
+            </span>
+            <div className="flex gap-6">
+              {['Terms', 'Privacy', 'Contact'].map((item) => (
+                <span
+                  key={item}
+                  className="text-body-sm text-on-surface-tertiary hover:text-on-surface transition-colors cursor-pointer"
+                >
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -104,30 +128,30 @@ export default function Layout({ children, title, description, activePage, backL
 
       {/* Bottom Nav Mobile */}
       {!backLink && (
-        <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-4 md:hidden bg-surface-container/90 backdrop-blur-lg border-t border-outline-variant/20 rounded-t-xl">
+        <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-4 md:hidden bg-surface/90 backdrop-blur-lg border-t border-surface-border">
           {bottomNav.map((item) =>
             item.id === 'profile' ? (
               <div
                 key={item.id}
-                className="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-lg active:scale-90 cursor-pointer"
+                className="flex flex-col items-center justify-center text-on-surface-tertiary hover:text-on-surface transition-all p-2 rounded-lg active:scale-90 cursor-pointer"
               >
                 <span className="material-symbols-outlined">{item.icon}</span>
-                <span className="font-label-sm text-label-sm">{item.label}</span>
+                <span className="text-label mt-0.5">{item.label}</span>
               </div>
             ) : (
               <Link
                 key={item.id}
                 href={item.href}
-                className={`flex flex-col items-center justify-center transition-all active:scale-90 ${
+                className={`flex flex-col items-center justify-center transition-all active:scale-90 rounded-lg px-3 py-1 ${
                   activePage === item.id
-                    ? 'bg-primary-container text-on-primary-container rounded-full px-4 py-1'
-                    : 'text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-lg'
+                    ? 'text-primary'
+                    : 'text-on-surface-tertiary hover:text-on-surface'
                 }`}
               >
-                <span className={`material-symbols-outlined ${activePage === item.id && item.id === 'saved' ? 'filled-icon' : ''}`}>
+                <span className={`material-symbols-outlined ${activePage === item.id ? 'filled-icon' : ''}`}>
                   {item.icon}
                 </span>
-                <span className="font-label-sm text-label-sm">{item.label}</span>
+                <span className="text-label mt-0.5">{item.label}</span>
               </Link>
             )
           )}

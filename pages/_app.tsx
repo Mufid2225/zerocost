@@ -48,14 +48,14 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <meta name="twitter:image" content={`${baseUrl}/og.png`} />
 
         {/* Theme */}
-        <meta name="theme-color" content="#0b1326" />
+        <meta name="theme-color" content="#ffffff" />
         <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
       </Head>
 
       {/* Skip to content - a11y */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
       >
         Skip to content
       </a>
@@ -71,6 +71,19 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         defer
         data-domain="zerocost-ai.vercel.app"
         src="https://plausible.io/js/script.js"
+      />
+
+      {/* Reset theme to light on load */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function() {
+              localStorage.setItem('zerocost-theme', 'light');
+              document.documentElement.classList.remove('dark');
+              document.documentElement.classList.add('light');
+            })();
+          `,
+        }}
       />
     </ToastProvider>
   );
